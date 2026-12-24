@@ -5,69 +5,71 @@
     font-display: swap;
 }
 
-body.gira {
+.gira-consultation {
     margin: 0;
-    min-height: 100vh;
+    container-type: inline-size;
+    width: 100%;
+    text-align: right;
     background: radial-gradient(ellipse at 92% 10%,#134f52,transparent 55%),#082b31;
     color: #f6faf8;
     font: 16px/1.8 Gira,Tahoma,sans-serif;
 }
 
-.gira main,.gira header {
+.gira-consultation .gira-layout,.gira-consultation header {
     width: min(1100px,91%);
     margin: auto;
 }
 
-.gira header {
+.gira-consultation header {
     padding: 18px 0;
     border-bottom: 1px solid #ffffff24;
     font-size: 18px;
 }
 
-.gira header b {
+.gira-consultation header b {
     font-size: 27px;
 }
 
-.gira header span {
+.gira-consultation header span {
     font-size: 13px;
     color: #cefa83;
 }
 
-.gira main {
+.gira-consultation .gira-layout {
     display: grid;
-    grid-template-columns: 1.1fr 1fr;
+    grid-template-columns: minmax(0,1.1fr) minmax(0,1fr);
     gap: 8%;
     align-items: center;
     padding: 36px 0 60px;
 }
 
-.gira main * {
+.gira-consultation .gira-layout * {
     box-sizing: border-box;
     font-family: inherit;
 }
 
-.gira h1,.gira h2 {
+.gira-consultation h2,.gira-consultation h3 {
     color: inherit;
     margin: 0;
     font-weight: 850;
     line-height: 1.5;
 }
 
-.gira h1 {
+.gira-consultation h2 {
     font-size: clamp(32px,3.8vw,52px);
 }
 
-.gira em {
+.gira-consultation em {
     font-style: normal;
     color: #cefa83;
 }
 
-.gira main p {
+.gira-consultation .gira-layout p {
     margin: 10px 0 22px;
     color: #cae0de;
 }
 
-.gira section a {
+.gira-consultation section a {
     display: flex;
     align-items: center;
     gap: 16px;
@@ -77,11 +79,11 @@ body.gira {
     border-top: 1px solid #ffffff26;
 }
 
-.gira section a:hover,.gira section a:focus {
+.gira-consultation section a:hover,.gira-consultation section a:focus {
     color: #cefa83;
 }
 
-.gira svg {
+.gira-consultation svg {
     width: 50px;
     flex: none;
     padding: 12px;
@@ -93,22 +95,22 @@ body.gira {
     border-radius: 16px;
 }
 
-.gira strong {
+.gira-consultation strong {
     font-size: 19px;
 }
 
-.gira small {
+.gira-consultation small {
     display: block;
     color: #bed3d3;
     font-size: 14px;
 }
 
-.gira a span {
+.gira-consultation a span {
     margin-right: auto;
     font-size: 23px;
 }
 
-.gira form {
+.gira-consultation form {
     background: white;
     border-radius: 26px;
     padding: clamp(22px,3vw,40px);
@@ -116,24 +118,24 @@ body.gira {
     box-shadow: 0 25px 60px #031a2033;
 }
 
-.gira h2 {
+.gira-consultation h3 {
     font-size: 26px;
 }
 
-.gira form p {
+.gira-consultation form p {
     font-size: 14px;
     color: #55696b;
     margin: 3px 0 16px;
 }
 
-.gira label {
+.gira-consultation label {
     display: block;
     font-weight: 600;
     font-size: 14px;
     margin-bottom: 14px;
 }
 
-.gira form :is(input:not([type=hidden]),textarea,select,button) {
+.gira-consultation form :is(input:not([type=hidden]),textarea,select,button) {
     display: block;
     width: 100%;
     margin-top: 5px;
@@ -148,11 +150,11 @@ body.gira {
     resize: vertical;
 }
 
-.gira form :focus {
+.gira-consultation form :focus {
     outline: 2px solid #00816c;
 }
 
-.gira #consult button {
+.gira-consultation form.gira-form button {
     background: #08675e;
     color: white;
     cursor: pointer;
@@ -160,17 +162,17 @@ body.gira {
     padding: 13px;
 }
 
-.gira button span {
+.gira-consultation button span {
     float: left;
     font-size: 19px;
     line-height: 1.2;
 }
 
-.gira #consult button:hover {
+.gira-consultation form.gira-form button:hover {
     background: #064d46;
 }
 
-.gira form [role] {
+.gira-consultation form [role] {
     padding: 10px;
     border-radius: 9px;
     margin-bottom: 12px;
@@ -178,32 +180,32 @@ body.gira {
     color: #075e40;
 }
 
-.gira form [role=alert] {
+.gira-consultation form [role=alert] {
     color: #a12727;
     background: #ffeded;
 }
 
 
-@media (max-width: 800px) {
-    .gira main {
+@container (max-width: 800px) {
+    .gira-consultation .gira-layout {
         display: block;
         max-width: 540px;
         padding-top: 24px;
     }
 
-    .gira form {
+    .gira-consultation form {
         margin-top: 20px;
     }
 
-    .gira section a {
+    .gira-consultation section a {
         gap: 10px;
     }
 
-    .gira strong {
+    .gira-consultation strong {
         font-size: 16px;
     }
 
-    .gira svg {
+    .gira-consultation svg {
         width: 40px;
         padding: 8px;
     }

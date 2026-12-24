@@ -7,26 +7,15 @@ $icons = [
     'webinar' => 'M3 4h18v13H3z M10 8l5 2.5-5 2.5z M12 17v4 M8 21h8'
 ];
 ?>
-<!doctype html>
-<html dir="rtl" lang="fa">
-<head>
-    <meta charset="<?php bloginfo('charset'); ?>">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <?php if (!current_theme_supports('title-tag')) : ?>
-        <title>درخواست مشاوره گیرا</title>
-    <?php endif; ?>
-    <?php wp_head(); ?>
-</head>
-<body class="gira">
-<?php wp_body_open(); ?>
+<div class="gira-consultation" dir="rtl" lang="fa">
 <header><b>گیرا<span>●</span></b> مارکتینگ</header>
-<main>
+<div class="gira-layout">
     <section>
-        <h1>برای رشد کسب‌وکارتان<br><em>از کجا شروع کنیم؟</em></h1>
+        <h2>برای رشد کسب‌وکارتان<br><em>از کجا شروع کنیم؟</em></h2>
         <p>خدمت مورد نظرتان را انتخاب کنید تا درباره نیازهای کسب‌وکارتان گفت‌وگو کنیم.</p>
 
         <?php foreach ($services as $key => $item) : ?>
-            <a href="#consult" data-service="<?php echo esc_attr($key); ?>">
+            <a href="#<?php echo esc_attr($id); ?>" data-service="<?php echo esc_attr($key); ?>">
                 <svg viewBox="0 0 24 24" aria-hidden="true">
                     <path d="<?php echo esc_attr($icons[$key] ?? $icons['web']); ?>"/>
                 </svg>
@@ -39,8 +28,8 @@ $icons = [
         <?php endforeach; ?>
     </section>
 
-    <form id="consult" action="<?php echo esc_url(get_permalink() . '#consult'); ?>" method="post">
-        <h2>درخواست مشاوره</h2>
+    <form class="gira-form" id="<?php echo esc_attr($id); ?>" action="#<?php echo esc_attr($id); ?>" method="post">
+        <h3>درخواست مشاوره</h3>
         <p>اطلاعاتتان را وارد کنید تا با شما تماس بگیریم.</p>
 
         <?php if ($error) : ?>
@@ -49,7 +38,8 @@ $icons = [
             <div role="status">درخواست شما با موفقیت ثبت شد.</div>
         <?php endif; ?>
 
-        <?php wp_nonce_field('gira_send', 'gira_nonce'); ?>
+        <input type="hidden" name="gira_instance" value="<?php echo esc_attr($id); ?>">
+        <input type="hidden" name="gira_nonce" value="<?php echo esc_attr(wp_create_nonce('gira_send_' . $id)); ?>">
 
         <label>
             نام و نام خانوادگی
@@ -79,7 +69,5 @@ $icons = [
         </label>
         <button type="submit">ثبت درخواست مشاوره <span aria-hidden="true">←</span></button>
     </form>
-</main>
-<?php wp_footer(); ?>
-</body>
-</html>
+</div>
+</div>

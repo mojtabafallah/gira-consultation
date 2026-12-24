@@ -52,7 +52,6 @@ final class AdminController
         $page = min($pages, max(1, absint($_GET['paged'] ?? 1)));
         $rows = $this->requests->latest(self::PER_PAGE, ($page - 1) * self::PER_PAGE);
         $services = $this->services;
-        $formUrl = get_permalink((int) get_option(PAGE_OPTION));
         $pagination = paginate_links([
             'base'    => $this->url() . '&paged=%#%',
             'format'  => '',

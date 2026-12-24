@@ -8,8 +8,8 @@ $columns = ['نام', 'شماره تماس', 'خدمت', 'توضیحات', 'زم
 ?>
 <div class="wrap gira-admin" dir="rtl">
     <h1>درخواست‌های مشاوره گیرا (<?php echo esc_html(number_format_i18n($count)); ?>)</h1>
-    <p>
-        <a class="button" href="<?php echo esc_url($formUrl); ?>">مشاهده صفحه مشاوره</a>
+    <p>برای نمایش فرم، این شورت‌کد را در برگه یا ویجت شورت‌کد المنتور قرار دهید
+        <code dir="ltr">[gira_consultation]</code>
     </p>
 
     <div class="gira-table">

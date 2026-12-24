@@ -24,24 +24,5 @@ final class Installer
             created datetime NOT NULL,
             PRIMARY KEY  (id)
         ) " . $wpdb->get_charset_collate() . ";");
-
-        // فعال‌سازی مجدد نباید برگه تکراری بسازد یا محتوای مدیر را بازنویسی کند.
-        $pageId = (int) get_option(PAGE_OPTION);
-        if ($pageId && get_post_type($pageId) === 'page') {
-            return;
-        }
-
-        $pageId = wp_insert_post([
-            'post_type'   => 'page',
-            'post_status' => 'publish',
-            'post_title'  => 'درخواست مشاوره گیرا',
-            'post_name'   => 'gira-consultation',
-        ], true);
-
-        if (is_wp_error($pageId)) {
-            wp_die(esc_html($pageId->get_error_message()));
-        }
-
-        update_option(PAGE_OPTION, $pageId);
     }
 }
