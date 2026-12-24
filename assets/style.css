@@ -1,0 +1,210 @@
+@font-face {
+    font-family: Gira;
+    src: url(vazirmatn-arabic-wght-normal.woff2) format('woff2');
+    font-weight: 100 900;
+    font-display: swap;
+}
+
+body.gira {
+    margin: 0;
+    min-height: 100vh;
+    background: radial-gradient(ellipse at 92% 10%,#134f52,transparent 55%),#082b31;
+    color: #f6faf8;
+    font: 16px/1.8 Gira,Tahoma,sans-serif;
+}
+
+.gira main,.gira header {
+    width: min(1100px,91%);
+    margin: auto;
+}
+
+.gira header {
+    padding: 18px 0;
+    border-bottom: 1px solid #ffffff24;
+    font-size: 18px;
+}
+
+.gira header b {
+    font-size: 27px;
+}
+
+.gira header span {
+    font-size: 13px;
+    color: #cefa83;
+}
+
+.gira main {
+    display: grid;
+    grid-template-columns: 1.1fr 1fr;
+    gap: 8%;
+    align-items: center;
+    padding: 36px 0 60px;
+}
+
+.gira main * {
+    box-sizing: border-box;
+    font-family: inherit;
+}
+
+.gira h1,.gira h2 {
+    color: inherit;
+    margin: 0;
+    font-weight: 850;
+    line-height: 1.5;
+}
+
+.gira h1 {
+    font-size: clamp(32px,3.8vw,52px);
+}
+
+.gira em {
+    font-style: normal;
+    color: #cefa83;
+}
+
+.gira main p {
+    margin: 10px 0 22px;
+    color: #cae0de;
+}
+
+.gira section a {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    color: white;
+    text-decoration: none;
+    padding: 20px 0;
+    border-top: 1px solid #ffffff26;
+}
+
+.gira section a:hover,.gira section a:focus {
+    color: #cefa83;
+}
+
+.gira svg {
+    width: 50px;
+    flex: none;
+    padding: 12px;
+    fill: none;
+    stroke: #cefa83;
+    stroke-width: 1.6;
+    stroke-linejoin: round;
+    background: #ffffff0e;
+    border-radius: 16px;
+}
+
+.gira strong {
+    font-size: 19px;
+}
+
+.gira small {
+    display: block;
+    color: #bed3d3;
+    font-size: 14px;
+}
+
+.gira a span {
+    margin-right: auto;
+    font-size: 23px;
+}
+
+.gira form {
+    background: white;
+    border-radius: 26px;
+    padding: clamp(22px,3vw,40px);
+    color: #10363a;
+    box-shadow: 0 25px 60px #031a2033;
+}
+
+.gira h2 {
+    font-size: 26px;
+}
+
+.gira form p {
+    font-size: 14px;
+    color: #55696b;
+    margin: 3px 0 16px;
+}
+
+.gira label {
+    display: block;
+    font-weight: 600;
+    font-size: 14px;
+    margin-bottom: 14px;
+}
+
+.gira form :is(input:not([type=hidden]),textarea,select,button) {
+    display: block;
+    width: 100%;
+    margin-top: 5px;
+    border: 1px solid #d6e0e0;
+    border-radius: 10px;
+    background: #fafcfc;
+    color: #163c41;
+    padding: 10px 13px;
+    font-size: 15px;
+    line-height: 1.6;
+    height: auto;
+    resize: vertical;
+}
+
+.gira form :focus {
+    outline: 2px solid #00816c;
+}
+
+.gira #consult button {
+    background: #08675e;
+    color: white;
+    cursor: pointer;
+    font-weight: bold;
+    padding: 13px;
+}
+
+.gira button span {
+    float: left;
+    font-size: 19px;
+    line-height: 1.2;
+}
+
+.gira #consult button:hover {
+    background: #064d46;
+}
+
+.gira form [role] {
+    padding: 10px;
+    border-radius: 9px;
+    margin-bottom: 12px;
+    background: #e1faec;
+    color: #075e40;
+}
+
+.gira form [role=alert] {
+    color: #a12727;
+    background: #ffeded;
+}
+
+
+@media (max-width: 800px) {
+    .gira main {
+        display: block;
+        max-width: 540px;
+        padding-top: 24px;
+    }
+
+    .gira form {
+        margin-top: 20px;
+    }
+
+    .gira section a {
+        gap: 10px;
+    }
+
+    .gira strong {
+        font-size: 16px;
+    }
+
+    .gira svg {
+        width: 40px;
+        padding: 8px;
+    }
+}

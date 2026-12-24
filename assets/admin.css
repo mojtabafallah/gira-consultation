@@ -1,0 +1,31 @@
+.gira-admin,
+.gira-admin .widefat th,
+.gira-admin .widefat td {
+    text-align: right;
+}
+
+.gira-table {
+    overflow-x: auto;
+}
+
+.gira-table table {
+    min-width: 800px;
+}
+
+.gira-table .gira-details {
+    max-width: 320px;
+    overflow-wrap: anywhere;
+    white-space: pre-line;
+}
+
+.gira-table .is-followed {
+    color: #067455;
+}
+
+.gira-table .is-new {
+    color: #b45309;
+}
+
+.gira-admin nav {
+    margin-top: 16px;
+}
