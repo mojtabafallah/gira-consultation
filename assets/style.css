@@ -210,3 +210,8 @@
         padding: 8px;
     }
 }
+
+.gira-consultation form.gira-form button:disabled {
+    cursor: wait;
+    opacity: 0.65;
+}

@@ -23,10 +23,27 @@ final class FormController
     public function register(): void
     {
         add_shortcode('gira_consultation', [$this, 'render']);
+        add_action('wp_ajax_gira_submit', [$this, 'handleAjax']);
+        add_action('wp_ajax_nopriv_gira_submit', [$this, 'handleAjax']);
         add_action('template_redirect', [$this, 'handlePost']);
     }
 
-    // پردازش قبل از خروجی قالب انجام می‌شود تا انتقال پس از ثبت ممکن باشد.
+    public function handleAjax(): void
+    {
+        $id = $_POST['gira_instance'] ?? '';
+        if (!is_string($id) || !check_ajax_referer('gira_send_' . $id, 'gira_nonce', false)) {
+            wp_send_json_error(['message' => 'اعتبار فرم تمام شده است. صفحه را تازه کنید.'], 403);
+        }
+
+        $error = $this->save($this->validator->normalize(wp_unslash($_POST)));
+        if ($error !== null) {
+            wp_send_json_error(['message' => $error->get_error_message()], $error->get_error_data());
+        }
+
+        wp_send_json_success(['message' => 'درخواست شما با موفقیت ثبت شد.']);
+    }
+
+    // در صورت غیرفعال بودن جاوااسکریپت، ارسال معمولی همچنان کار می‌کند.
     public function handlePost(): void
     {
         if (($_SERVER['REQUEST_METHOD'] ?? '') !== 'POST' || !isset($_POST['gira_instance'])) {
@@ -38,18 +55,29 @@ final class FormController
         nocache_headers();
 
         $this->submitted = $this->validator->normalize(wp_unslash($_POST));
-        $this->error = $this->validator->firstError($this->submitted);
-        if ($this->error !== null) {
-            return;
-        }
-
-        if (!$this->writer->insert($this->submitted)) {
-            $this->error = 'ثبت انجام نشد. دوباره تلاش کنید.';
+        $error = $this->save($this->submitted);
+        if ($error !== null) {
+            $this->error = $error->get_error_message();
             return;
         }
 
         wp_safe_redirect(add_query_arg('gira_sent', $id) . '#' . $id, 303);
         exit;
+    }
+
+    // هر دو مسیر ارسال، اعتبارسنجی و ذخیره‌سازی یکسان دارند.
+    private function save(array $values): ?\WP_Error
+    {
+        $message = $this->validator->firstError($values);
+        if ($message !== null) {
+            return new \WP_Error('invalid_request', $message, 422);
+        }
+
+        if (!$this->writer->insert($values)) {
+            return new \WP_Error('save_failed', 'ثبت انجام نشد. دوباره تلاش کنید.', 500);
+        }
+
+        return null;
     }
 
     public function render(): string

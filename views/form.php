@@ -28,15 +28,10 @@ $icons = [
         <?php endforeach; ?>
     </section>
 
-    <form class="gira-form" id="<?php echo esc_attr($id); ?>" action="#<?php echo esc_attr($id); ?>" method="post">
+    <form class="gira-form" data-endpoint="<?php echo esc_url(admin_url('admin-ajax.php')); ?>" id="<?php echo esc_attr($id); ?>" action="#<?php echo esc_attr($id); ?>" method="post">
         <h3>درخواست مشاوره</h3>
         <p>اطلاعاتتان را وارد کنید تا با شما تماس بگیریم.</p>
 
-        <?php if ($error) : ?>
-            <div role="alert"><?php echo esc_html($error); ?></div>
-        <?php elseif ($sent) : ?>
-            <div role="status">درخواست شما با موفقیت ثبت شد.</div>
-        <?php endif; ?>
 
         <input type="hidden" name="gira_instance" value="<?php echo esc_attr($id); ?>">
         <input type="hidden" name="gira_nonce" value="<?php echo esc_attr(wp_create_nonce('gira_send_' . $id)); ?>">
@@ -67,6 +62,13 @@ $icons = [
             <textarea name="details" maxlength="1500" rows="3"
                       placeholder="کمی درباره پروژه‌تان بنویسید…"><?php echo esc_textarea($values['details']); ?></textarea>
         </label>
+        <div class="gira-message" aria-live="polite">
+            <?php if ($error) : ?>
+                <div role="alert"><?php echo esc_html($error); ?></div>
+            <?php elseif ($sent) : ?>
+                <div role="status">درخواست شما با موفقیت ثبت شد.</div>
+            <?php endif; ?>
+        </div>
         <button type="submit">ثبت درخواست مشاوره <span aria-hidden="true">←</span></button>
     </form>
 </div>

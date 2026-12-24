@@ -2,7 +2,7 @@
 /**
  * Plugin Name: درخواست مشاوره گیرا
  * Description: شورت‌کد فرم مشاوره و مدیریت درخواست‌ها در پیشخوان
- * Version: 1.2.0
+ * Version: 1.3.0
  * Author: mojtaba fallah
  * Author URI: https://github.com/mojtabafallah/
  * Requires PHP: 7.4
@@ -11,7 +11,7 @@ namespace GiraConsult;
 defined('ABSPATH') || exit;
 
 const PLUGIN_FILE = __FILE__;
-const VERSION = '1.2.0';
+const VERSION = '1.3.0';
 
 require_once __DIR__ . '/src/Installer.php';
 require_once __DIR__ . '/src/RequestStore.php';
