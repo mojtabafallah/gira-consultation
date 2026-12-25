@@ -7,40 +7,15 @@
 
 .gira-consultation {
     margin: 0;
-    container-type: inline-size;
     width: 100%;
     text-align: right;
-    background: radial-gradient(ellipse at 92% 10%,#134f52,transparent 55%),#082b31;
-    color: #f6faf8;
     font: 16px/1.8 Gira,Tahoma,sans-serif;
 }
 
-.gira-consultation .gira-layout,.gira-consultation header {
-    width: min(1100px,91%);
-    margin: auto;
-}
-
-.gira-consultation header {
-    padding: 18px 0;
-    border-bottom: 1px solid #ffffff24;
-    font-size: 18px;
-}
-
-.gira-consultation header b {
-    font-size: 27px;
-}
-
-.gira-consultation header span {
-    font-size: 13px;
-    color: #cefa83;
-}
-
 .gira-consultation .gira-layout {
-    display: grid;
-    grid-template-columns: minmax(0,1.1fr) minmax(0,1fr);
-    gap: 8%;
-    align-items: center;
-    padding: 36px 0 60px;
+    width: min(500px, 91%);
+    margin: auto;
+    padding: 24px 0;
 }
 
 .gira-consultation .gira-layout * {
@@ -48,66 +23,11 @@
     font-family: inherit;
 }
 
-.gira-consultation h2,.gira-consultation h3 {
+.gira-consultation h3 {
     color: inherit;
     margin: 0;
     font-weight: 850;
     line-height: 1.5;
-}
-
-.gira-consultation h2 {
-    font-size: clamp(32px,3.8vw,52px);
-}
-
-.gira-consultation em {
-    font-style: normal;
-    color: #cefa83;
-}
-
-.gira-consultation .gira-layout p {
-    margin: 10px 0 22px;
-    color: #cae0de;
-}
-
-.gira-consultation section a {
-    display: flex;
-    align-items: center;
-    gap: 16px;
-    color: white;
-    text-decoration: none;
-    padding: 20px 0;
-    border-top: 1px solid #ffffff26;
-}
-
-.gira-consultation section a:hover,.gira-consultation section a:focus {
-    color: #cefa83;
-}
-
-.gira-consultation svg {
-    width: 50px;
-    flex: none;
-    padding: 12px;
-    fill: none;
-    stroke: #cefa83;
-    stroke-width: 1.6;
-    stroke-linejoin: round;
-    background: #ffffff0e;
-    border-radius: 16px;
-}
-
-.gira-consultation strong {
-    font-size: 19px;
-}
-
-.gira-consultation small {
-    display: block;
-    color: #bed3d3;
-    font-size: 14px;
-}
-
-.gira-consultation a span {
-    margin-right: auto;
-    font-size: 23px;
 }
 
 .gira-consultation form {
@@ -185,31 +105,6 @@
     background: #ffeded;
 }
 
-
-@container (max-width: 800px) {
-    .gira-consultation .gira-layout {
-        display: block;
-        max-width: 540px;
-        padding-top: 24px;
-    }
-
-    .gira-consultation form {
-        margin-top: 20px;
-    }
-
-    .gira-consultation section a {
-        gap: 10px;
-    }
-
-    .gira-consultation strong {
-        font-size: 16px;
-    }
-
-    .gira-consultation svg {
-        width: 40px;
-        padding: 8px;
-    }
-}
 
 .gira-consultation form.gira-form button:disabled {
     cursor: wait;
