@@ -6,39 +6,43 @@ defined('ABSPATH') || exit;
 <div class="gira-layout">
     <form class="gira-form" data-endpoint="<?php echo esc_url(admin_url('admin-ajax.php')); ?>" id="<?php echo esc_attr($id); ?>" action="#<?php echo esc_attr($id); ?>" method="post">
         <h3>درخواست مشاوره</h3>
-        <p>اطلاعاتتان را وارد کنید تا با شما تماس بگیریم.</p>
-
-
-        <input type="hidden" name="gira_instance" value="<?php echo esc_attr($id); ?>">
-        <input type="hidden" name="gira_nonce" value="<?php echo esc_attr(wp_create_nonce('gira_send_' . $id)); ?>">
-
-        <label>
-            نام و نام خانوادگی
-            <input required name="fullname" autocomplete="name" maxlength="100"
-                   value="<?php echo esc_attr($values['fullname']); ?>">
-        </label>
-        <label>
-            شماره موبایل
-            <input required name="mobile" type="tel" dir="ltr" autocomplete="tel"
-                   placeholder="09XXXXXXXXX" value="<?php echo esc_attr($values['mobile']); ?>">
-        </label>
-        <label>
-            نوع خدمت
-            <select name="service" required>
-                <option value="">انتخاب کنید</option>
+        <p>خدمت موردنظرتان را انتخاب کنید و اطلاعات تماس را بنویسید.</p>
+        <fieldset class="gira-services">
+            <legend>انتخاب خدمت</legend>
+            <div class="gira-cards">
                 <?php foreach ($services as $key => $item) : ?>
-                    <option value="<?php echo esc_attr($key); ?>" <?php selected($values['service'], $key); ?>>
-                        <?php echo esc_html($item['title']); ?>
-                    </option>
+                    <label class="gira-card">
+                        <input type="radio" name="service" required value="<?php echo esc_attr($key); ?>"
+                               <?php checked($values['service'], $key); ?>>
+                        <span>
+                            <strong><?php echo esc_html($item['title']); ?></strong>
+                            <small><?php echo esc_html($item['description']); ?></small>
+                        </span>
+                    </label>
                 <?php endforeach; ?>
-            </select>
-        </label>
+            </div>
+        </fieldset>
+        <div class="gira-contact">
+            <input type="hidden" name="gira_instance" value="<?php echo esc_attr($id); ?>">
+            <input type="hidden" name="gira_nonce" value="<?php echo esc_attr(wp_create_nonce('gira_send_' . $id)); ?>">
+
+            <label>
+                نام و نام خانوادگی
+                <input required name="fullname" autocomplete="name" maxlength="100"
+                       value="<?php echo esc_attr($values['fullname']); ?>">
+            </label>
+            <label>
+                شماره موبایل
+                <input required name="mobile" type="tel" inputmode="numeric" dir="ltr" autocomplete="tel"
+                       placeholder="09XXXXXXXXX" value="<?php echo esc_attr($values['mobile']); ?>">
+            </label>
+        </div>
         <label>
             توضیحات (اختیاری)
             <textarea name="details" maxlength="1500" rows="3"
                       placeholder="کمی درباره پروژه‌تان بنویسید…"><?php echo esc_textarea($values['details']); ?></textarea>
         </label>
-        <div class="gira-message" aria-live="polite">
+        <div class="gira-message" aria-live="polite" tabindex="-1">
             <?php if ($error) : ?>
                 <div role="alert"><?php echo esc_html($error); ?></div>
             <?php elseif ($sent) : ?>

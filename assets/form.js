@@ -16,6 +16,7 @@ document.addEventListener('submit', async event => {
         notice.setAttribute('role', success ? 'status' : 'alert');
         notice.textContent = text;
         message.replaceChildren(notice);
+        message.focus();
     };
 
     form.setAttribute('aria-busy', 'true');

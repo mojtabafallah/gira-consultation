@@ -29,3 +29,43 @@
 .gira-admin nav {
     margin-top: 16px;
 }
+@media (max-width: 782px) {
+    .gira-table table {
+        min-width: 0;
+        border: 0;
+        background: transparent;
+    }
+
+    .gira-table thead {
+        position: absolute;
+        clip-path: inset(50%);
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+    }
+
+    .gira-table table, .gira-table tbody, .gira-table tr {
+        display: block;
+    }
+
+    .gira-table tbody tr {
+        background: white;
+        border: 1px solid #dcdcde;
+        border-radius: 10px;
+        margin-bottom: 14px;
+        padding: 6px;
+    }
+
+    .gira-table td[data-label] {
+        display: grid;
+        grid-template-columns: 80px minmax(0, 1fr);
+        gap: 8px;
+        max-width: none;
+        overflow-wrap: anywhere;
+    }
+
+    .gira-table td[data-label]::before {
+        content: attr(data-label);
+        font-weight: 600;
+    }
+}

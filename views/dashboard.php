@@ -30,17 +30,17 @@ $columns = ['نام', 'شماره تماس', 'خدمت', 'توضیحات', 'زم
 
                 <?php foreach ($rows as $row) : ?>
                     <tr>
-                        <td><?php echo esc_html($row->fullname); ?></td>
-                        <td><bdi dir="ltr"><?php echo esc_html($row->mobile); ?></bdi></td>
-                        <td><?php echo esc_html($services[$row->service]['title'] ?? '—'); ?></td>
-                        <td class="gira-details"><?php echo esc_html($row->details); ?></td>
-                        <td><bdi dir="ltr"><?php echo esc_html($row->created); ?></bdi></td>
-                        <td>
+                        <td data-label="<?php echo esc_attr($columns[0]); ?>"><?php echo esc_html($row->fullname); ?></td>
+                        <td data-label="<?php echo esc_attr($columns[1]); ?>"><bdi dir="ltr"><?php echo esc_html($row->mobile); ?></bdi></td>
+                        <td data-label="<?php echo esc_attr($columns[2]); ?>"><?php echo esc_html($services[$row->service]['title'] ?? '—'); ?></td>
+                        <td class="gira-details" data-label="<?php echo esc_attr($columns[3]); ?>"><?php echo esc_html($row->details); ?></td>
+                        <td data-label="<?php echo esc_attr($columns[4]); ?>"><bdi dir="ltr"><?php echo esc_html($row->created); ?></bdi></td>
+                        <td data-label="<?php echo esc_attr($columns[5]); ?>">
                             <strong class="<?php echo $row->followed ? 'is-followed' : 'is-new'; ?>">
                                 <?php echo $row->followed ? 'پیگیری‌شده' : 'جدید'; ?>
                             </strong>
                         </td>
-                        <td>
+                        <td data-label="<?php echo esc_attr($columns[6]); ?>">
                             <form method="post" action="<?php echo esc_url(admin_url('admin-post.php')); ?>">
                                 <?php wp_nonce_field('gira_update_' . $row->id); ?>
                                 <input type="hidden" name="action" value="gira_update">
